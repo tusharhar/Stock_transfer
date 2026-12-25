@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin – Publish Daily Data</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-in"><div class="brand">Stock Transfer Portal · Admin</div>
+  <div class="who"><a class="btn ghost sm" href="./">Open portal</a></div></div></header>
+<main class="steps">
+  <p class="panel-desc" style="margin-top:6px">Everything on this page runs inside your browser. Your files and PINs are never uploaded anywhere.</p>
+
+  <div class="step">
+    <h2><span class="n">1</span>Upload today's report</h2>
+    <p>Drop the daily <b>PB_VS_STOCK_REPORT (.xlsb)</b>, or the <b>Stock Transfer Matrix Tool (.xlsx)</b> after pasting the day's data.</p>
+    <div class="drop" id="dropReport">Click or drop the report file here</div>
+    <input type="file" id="fileReport" accept=".xlsb,.xlsx,.xlsm,.xls" class="hidden">
+    <div class="row" style="margin-top:12px"><label style="margin:0">Data date shown to dealers</label><input type="text" id="dateLabel" style="max-width:180px" placeholder="25-Dec-2026"></div>
+    <div id="repMsg"></div>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">2</span>PIN list</h2>
+    <p>Upload your saved <b>PIN list</b> (Excel). First time only: click <b>Create new PIN list</b>, then keep the downloaded file safe. Never upload the PIN list to GitHub.</p>
+    <div class="row">
+      <div class="drop" id="dropPins" style="flex:1">Click or drop the PIN list here</div>
+      <button class="btn ghost" id="newPins">Create new PIN list</button>
+    </div>
+    <input type="file" id="filePins" accept=".xlsx,.xls,.csv" class="hidden">
+    <div id="pinMsg"></div>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">3</span>Build the encrypted data file</h2>
+    <p>Each dealer's data is locked with that dealer's PIN.</p>
+    <button class="btn" id="buildBtn" disabled>Build data.json</button>
+    <div class="progress hidden" id="prog"><div></div></div>
+    <div id="buildMsg"></div>
+  </div>
+
+  <div class="step">
+    <h2><span class="n">4</span>Publish on GitHub</h2>
+    <ol class="howto">
+      <li>Open your repository on github.com.</li>
+      <li>Click <b>Add file → Upload files</b>, drag in the downloaded <b>data.json</b> (it replaces yesterday's).</li>
+      <li>Click <b>Commit changes</b>. The portal shows the new data in 1–2 minutes.</li>
+    </ol>
+  </div>
+</main>
+<div class="toast hidden" id="toast"></div>
+<script src="xlsx.full.min.js"></script>
+<script src="defaults.js"></script>
+<script src="engine.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

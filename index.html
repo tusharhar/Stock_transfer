@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dealer Stock Transfer Portal</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2314284b%22/%3E%3Cpath d=%22M7 12h14l-4-4M25 20H11l4 4%22 stroke=%22%23ffd54a%22 stroke-width=%223%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+</head>
+<body>
+<!-- LOGIN -->
+<section id="loginView" class="login-wrap">
+  <form class="login" id="loginForm" autocomplete="off">
+    <h1>Stock Transfer Portal</h1>
+    <p class="sub">Dealer-to-dealer stock transfers for pending bookings</p>
+    <label for="loginId">Dealer code / Parent / RM</label>
+    <input type="text" id="loginId" placeholder="e.g. 02NA or KALYANI" autocapitalize="characters" spellcheck="false" required>
+    <label for="pin">PIN</label>
+    <div class="field">
+      <input type="password" id="pin" placeholder="8-character PIN" autocapitalize="characters" spellcheck="false" required>
+      <button type="button" class="eye" id="eye" aria-label="Show PIN">Show</button>
+    </div>
+    <button class="btn block" id="loginBtn" type="submit">Log in</button>
+    <div class="err hidden" id="loginErr"></div>
+    <div class="note" id="dataNote">Loading data…</div>
+  </form>
+</section>
+
+<!-- APP -->
+<section id="appView" class="hidden">
+  <header class="top"><div class="top-in">
+    <div class="brand">Stock Transfer Portal</div>
+    <div class="who">
+      <span id="whoName" style="font-weight:600"></span>
+      <span class="badge type" id="whoType"></span>
+      <span class="badge date" id="whoDate"></span>
+      <select id="viewAs" class="hidden" style="width:auto;padding:6px 8px;border-radius:8px" title="View as dealer"></select>
+      <button class="btn ghost sm" id="logoutBtn">Log out</button>
+    </div>
+  </div></header>
+  <main>
+    <div class="kpis">
+      <div class="kpi in" data-tab="in"><div class="lbl">Cars to RECEIVE</div><div class="val" id="kIn">0</div><div class="hint" id="hIn">for your bookings with no stock</div></div>
+      <div class="kpi out" data-tab="out"><div class="lbl">Cars to SEND</div><div class="val" id="kOut">0</div><div class="hint" id="hOut">your free stock other dealers need</div></div>
+      <div class="kpi ns" data-tab="ns"><div class="lbl">Bookings – no source</div><div class="val" id="kNs">0</div><div class="hint">no free stock anywhere in region</div></div>
+      <div class="kpi idle" data-tab="idle"><div class="lbl">Free stock – no taker</div><div class="val" id="kIdle">0</div><div class="hint">no matching booking in region</div></div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab" data-tab="in">Receive (IN)</button>
+      <button class="tab" data-tab="out">Send (OUT)</button>
+      <button class="tab" data-tab="ns">Bookings – no source</button>
+      <button class="tab" data-tab="idle">Free stock – no taker</button>
+      <button class="tab" data-tab="partners">Partner summary</button>
+      <button class="tab hidden" data-tab="matrix" id="tabMatrix">Region matrix</button>
+    </div>
+    <div class="toolbar" id="toolbar">
+      <input type="search" id="q" placeholder="Search model, variant, colour, chassis, booking no., dealer…">
+      <select id="fModel"><option value="">All models</option></select>
+      <select id="fPartner"><option value="">All dealers</option></select>
+      <span class="spacer"></span>
+      <button class="btn ghost sm" id="dlBtn">Download Excel</button>
+    </div>
+    <div id="panel"></div>
+  </main>
+  <footer>Data from the PB vs Stock report. Matching: exact variant + colour, parent-level netting, nearest area first. Auto log-out after 20 minutes idle.</footer>
+</section>
+<div class="toast hidden" id="toast"></div>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
